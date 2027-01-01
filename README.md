@@ -1,10 +1,12 @@
 # AutoSaveWorld 4.17
 
-Saves, backups, purge, restarts, world regeneration and plugin management for Spigot and Paper 1.13 - 26.4.1.
+Saves, backups, purge, restarts and world regeneration for Spigot and Paper 1.13 - 26.4.1.
 
 Fork of [AutoSaveWorld](https://github.com/Shevchik/AutoSaveWorld) by _Shevchik_, continued by FemBoysAreCut3. Existing `config.yml` and `configmsg.yml` files keep working.
 
 For servers older than 1.13 use the [original version](https://github.com/Shevchik/AutoSaveWorld).
+
+The plugin manager was removed, use [PlugManX](https://modrinth.com/plugin/plugmanx) instead.
 
 ## New options
 

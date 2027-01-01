@@ -39,13 +39,6 @@ public class Threads {
 		}
 	}
 
-	@SuppressWarnings("deprecation")
-	public static void tryStop(Thread thread) {
-		if (thread.isAlive() && canStopThreads()) {
-			thread.stop();
-		}
-	}
-
 	public static boolean isInStopCode(Thread thread) {
 		for (StackTraceElement element : thread.getStackTrace()) {
 			String method = element.getMethodName();

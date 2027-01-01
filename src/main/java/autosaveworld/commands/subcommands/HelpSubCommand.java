@@ -41,9 +41,6 @@ public class HelpSubCommand implements ISubCommand {
 		MessageLogger.sendMessage(sender, "&f/asw restart&7 - &3Restarts server");
 		MessageLogger.sendMessage(sender, "&f/asw forcerestart&7 - &3Restarts server without countdown");
 		MessageLogger.sendMessage(sender, "&f/asw regenworld {world} {worldregionsfolder}&7 - &3Regenerates world (world regions folder is the folder where .mca files for this world are located)");
-		MessageLogger.sendMessage(sender, "&f/asw pmanager load {pluginname}&7 - &3Loads plugin {pluginname}");
-		MessageLogger.sendMessage(sender, "&f/asw pmanager unload {pluginname}&7 - &3Unloads plugin {pluginname}");
-		MessageLogger.sendMessage(sender, "&f/asw pmanager reload {pluginname}&7 - &3Unload plugin {pluginname} and then loads it");
 		MessageLogger.sendMessage(sender, "&f/asw process start {processname} {command line}&7 - &3Starts process using {command line}");
 		MessageLogger.sendMessage(sender, "&f/asw process stop {processname}&7 - &3Stops process");
 		MessageLogger.sendMessage(sender, "&f/asw process output {processname}&7 - &3Prints latest process output from output and error streams");
