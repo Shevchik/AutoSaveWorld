@@ -1,13 +1,39 @@
-AutoSaveWorld
-=============
+# AutoSaveWorld 4.17
 
-http://dev.bukkit.org/bukkit-mods/autosaveworld/
+Saves, backups, purge, restarts, world regeneration and plugin management for Spigot and Paper 1.13 - 26.4.1.
 
+Fork of [AutoSaveWorld](https://github.com/Shevchik/AutoSaveWorld) by _Shevchik_, continued by FemBoysAreCut3. Existing `config.yml` and `configmsg.yml` files keep working.
 
-=============
-Plugin is licensed under the terms of GNU GPLv3
+For servers older than 1.13 use the [original version](https://github.com/Shevchik/AutoSaveWorld).
 
+## New options
 
-=============
-This is a test version and it is not recommended to use it in production.
-But if you want to try you can get test build there http://build.true-games.org/job/AutoSaveWorld/
+| Option | Default | Meaning |
+|---|---|---|
+| `save.enabled` | `true` | Turns the save interval off, `/save` still works |
+| `backup.luckperms.enabled` | `true` | Adds LuckPerms data and config to every backup |
+| `backup.luckperms.MaxNumberOfBackups` | `15` | Number of LuckPerms backups to keep |
+| `purge.wg.removeusers` | `true` | Removes inactive players from regions that stay |
+
+## LuckPerms
+
+| Command | Meaning |
+|---|---|
+| `/asw luckperms backup` | Creates a backup now |
+| `/asw luckperms list` | Lists the backups |
+| `/asw luckperms restore <backup or latest> [config] [force]` | Replaces all LuckPerms data with the backup |
+
+Backups are stored in `plugins/AutoSaveWorld/luckperms-backups`. They contain the LuckPerms `config.yml` and therefore the database password.
+
+## Cloud backups
+
+- Dropbox: `backup.dropbox.token` accepts an access token or `appkey:appsecret:refreshtoken`.
+- Google Drive: `authfilepath` is the path to the JSON key file, `rootfolderid` is the last part of the folder URL.
+
+## Build
+
+`mvn package`
+
+## License
+
+GNU GPLv3, see `LICENSE`.
