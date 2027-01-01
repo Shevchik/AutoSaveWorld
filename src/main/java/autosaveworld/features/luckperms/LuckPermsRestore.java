@@ -135,11 +135,17 @@ public class LuckPermsRestore {
 	}
 
 	public static void runPending() {
+		if (!getPendingFile().exists()) {
+			for (File file : FileUtils.safeListFiles(LuckPermsBackup.getLuckPermsFolder())) {
+				if (file.getName().equals(RESTORE_FILE) || file.getName().startsWith(LuckPermsBackup.EXPORT_PREFIX)) {
+					file.delete();
+				}
+			}
+		}
 		SchedulerUtils.scheduleSyncTask(new Runnable() {
 			@Override
 			public void run() {
 				File pending = getPendingFile();
-				File folder = LuckPermsBackup.getLuckPermsFolder();
 				if (pending.exists()) {
 					if (!LuckPermsBackup.isEnabled()) {
 						MessageLogger.warn("LuckPerms restore is pending, but LuckPerms is not running");
@@ -149,11 +155,6 @@ public class LuckPermsRestore {
 					MessageLogger.warn("Restoring LuckPerms backup");
 					runImport();
 					return;
-				}
-				for (File file : FileUtils.safeListFiles(folder)) {
-					if (file.getName().equals(RESTORE_FILE) || file.getName().startsWith(LuckPermsBackup.EXPORT_PREFIX)) {
-						file.delete();
-					}
 				}
 				if (LuckPermsBackup.isInstalled() && !LuckPermsBackup.isEnabled() && !LuckPermsBackup.getBackups().isEmpty()) {
 					MessageLogger.warn("LuckPerms failed to start. Use /asw luckperms restore latest to restore the last backup");
